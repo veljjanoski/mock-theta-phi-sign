@@ -216,7 +216,7 @@ trivial for (I,U), (U,T), (UT,T), equal to T for (I,T), and otherwise
 Values of psi. For c > 0, [DLMF, 27.14.14] says eta(gamma t) = eps(gamma) (-i (c t + d))^(1/2) eta(t) with
 eps(gamma) = exp( pi i ( (a+d)/(12 c) - s(d,c) ) ), where s(d,c) = Sum_{k=1..c-1} (k/c) ( d k/c - floor(d k/c) - 1/2 )
 is the Dedekind sum [DLMF, 27.14.11] (s(d,1) = 0). Applying this to the four matrices gamma_delta, the terms
-(a+d)/(12 c/delta) cancel because 4*1 - 2*2 - 4*3 + 2*6 = 0, and
+(a+d)/(12 c/delta) cancel because 4 x 1 - 2 x 2 - 4 x 3 + 2 x 6 = 0, and
 
     psi(gamma) = exp( - pi i [ 4 s(d,c) - 2 s(d,c/2) - 4 s(d,c/3) + 2 s(d,c/6) ] ).
 
