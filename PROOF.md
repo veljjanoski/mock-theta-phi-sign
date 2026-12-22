@@ -103,7 +103,7 @@ Let 0 < r < 1/4.
 
 (B1) If |Q| <= r then |f(Q) - 1| <= c_f(r) |Q| with c_f(r) = 1/((1-r)(1-r-r^2)^2).
 Proof. |(-Q;Q)_m| >= (r;r)_oo >= 1 - r - r^2 (pentagonal number theorem; the later terms pair up positively),
-and Sum_{m>=1} |Q|^(m^2) <= |Q|/(1-r).
+and the sum of |Q|^(m^2) over m >= 1 is at most |Q|/(1-r).
 
 (B2) If |Q| <= r then |E(Q) - 1| <= c_E(r) |Q| with c_E(r) = (e^(L r) - 1)/r, L = 3/(1-r)^2 + 2r/(1-r^2)^2.
 Proof. |log(1-w)| <= |w|/(1-|w|) gives |log (Q;Q)_oo| <= t/(1-t)^2 and |log (Q^2;Q^2)_oo| <= t^2/(1-t^2)^2 for
