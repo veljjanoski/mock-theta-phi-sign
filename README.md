@@ -5,9 +5,9 @@ first.
 
 ## phi(q)
 
-Let
+Let phi_n be the coefficients (OEIS A053250) of
 
-    phi(q) = Sum_{n>=0} q^(n^2) / ((1+q^2)(1+q^4)...(1+q^(2n))) = Sum_{n>=0} phi_n q^n      (OEIS A053250).
+    phi(q) = Sum_{n>=0} q^(n^2) / ((1+q^2)(1+q^4)...(1+q^(2n))) = Sum_{n>=0} phi_n q^n.
 
 **Theorem.** phi_n > 0 if n = 0 or 1 (mod 4), and phi_n < 0 if n = 2 or 3 (mod 4), for every n >= 0, with
 exactly four exceptions: phi_n = 0 for n = 2, 8, 10, 26.
@@ -28,9 +28,10 @@ This was stated as a conjecture by M. Ghosh Dastidar (arXiv:2606.31606, section 
 
 ## chi(q)
 
-Let
+Let chi_n be the coefficients (OEIS A053252) of
 
-    chi(q) = Sum_{n>=0} q^(n^2) / ((1-q+q^2)(1-q^2+q^4)...(1-q^n+q^(2n))) = Sum_{n>=0} chi_n q^n      (OEIS A053252).
+    chi(q) = Sum_{n>=0} q^(n^2) / ((1-q+q^2)(1-q^2+q^4)...(1-q^n+q^(2n)))
+           = Sum_{n>=0} chi_n q^n.
 
 **Theorem.** chi_n > 0 if n = 0, 1 or 2 (mod 6), and chi_n < 0 if n = 3, 4 or 5 (mod 6), for every n >= 0, with
 exactly 21 exceptions: chi_n = 0 for n = 3, 4, 5, 8, 9, 11, 16, 17, 18, 20, 21, 23, 27, 32, 35, 41, 44, 47, 68, 71, 80.
