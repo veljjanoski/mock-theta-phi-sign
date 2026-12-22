@@ -1,4 +1,9 @@
-# Sign law for Ramanujan's third-order mock theta function phi(q)
+# Sign laws for Ramanujan's third-order mock theta functions phi(q) and chi(q)
+
+Two proofs: [PROOF.md](PROOF.md) for phi(q) and [PROOF_CHI.md](PROOF_CHI.md) for chi(q). The second builds on the
+first.
+
+## phi(q)
 
 Let
 
@@ -10,7 +15,7 @@ exactly four exceptions: phi_n = 0 for n = 2, 8, 10, 26.
 This was stated as a conjecture by M. Ghosh Dastidar (arXiv:2606.31606, section 8). The proof is in
 [PROOF.md](PROOF.md).
 
-## How the proof works
+### How the proof works
 
 - Watson's identity: 2 phi(-q) = f(q) + (q;q)^3/(q^2;q^2)^2, where f is the third-order mock theta function.
 - Zwegers' completion makes f modular. The circle method with explicit constants then gives
@@ -21,22 +26,48 @@ This was stated as a conjecture by M. Ghosh Dastidar (arXiv:2606.31606, section 
   kappa_n = cos(pi n/2 - 3 pi/8)/2 has the stated sign.
 - The n <= 2490 are checked by exact integer computation.
 
+## chi(q)
+
+Let
+
+    chi(q) = Sum_{n>=0} q^(n^2) / ((1-q+q^2)(1-q^2+q^4)...(1-q^n+q^(2n))) = Sum_{n>=0} chi_n q^n      (OEIS A053252).
+
+**Theorem.** chi_n > 0 if n = 0, 1 or 2 (mod 6), and chi_n < 0 if n = 3, 4 or 5 (mod 6), for every n >= 0, with
+exactly 21 exceptions: chi_n = 0 for n = 3, 4, 5, 8, 9, 11, 16, 17, 18, 20, 21, 23, 27, 32, 35, 41, 44, 47, 68, 71, 80.
+
+The weak form (chi_n >= 0, resp. <= 0) was stated as a conjecture in the same paper (arXiv:2606.31606,
+section 8). The proof is in [PROOF_CHI.md](PROOF_CHI.md).
+
+### How the proof works
+
+- Watson's identity: 4 chi(q) = f(q) + 3 (q^3;q^3)^4/((q^6;q^6)^2 (q;q)).
+- After Zwegers' completion of f, the right-hand side transforms like a modular form of weight 1/2 on
+  Gamma_0(6). This is proved on explicit generators of Gamma_0(6) with exact Dedekind sums.
+- The circle method with explicit constants then gives
+
+      | chi_n - Main(n) | <= Err(n)   for every n >= 1,      Err(n) < |Main(n)|   for every n >= 7091,
+
+  where Main(n) = (2 pi/3) cos(pi n/3 - 5 pi/18) (24n-1)^(-1/4) I_{-1/2}(pi sqrt(24n-1)/36).
+- The n <= 7090 are checked by exact integer computation.
+
 ## Status
 
-The proof has not been refereed. Every formula in it was tested numerically, and the text was checked twice
-by an independent AI review. Two things a reader should know:
+Neither proof has been refereed. Every formula in them was tested numerically, and each text was checked
+twice by an independent AI review. Three things a reader should know:
 
 - Zwegers' theorem is cited from his 2001 paper but was read in the form quoted in full by Garvan and
   Mukhopadhyay (arXiv:2510.21157), who also give a second proof of it.
-- Two papers print the completion of omega(q) with one sign reversed. Appendix A of the proof shows which
+- Two papers print the completion of omega(q) with one sign reversed. Appendix A of PROOF.md shows which
   sign follows from Zwegers' statement.
+- Watson's identity for chi(q) was read in a secondary source, not in Watson's 1936 paper. It is verified
+  exactly for n <= 3000 by `chi_exact.py`.
 
 Corrections are welcome (open an issue).
 
 ## Programs
 
 Python 3 with `mpmath`. Run each from this folder, for example `python phi_exact.py`.
-Only `phi_exact.py` is part of the proof; the others are tests.
+Only `phi_exact.py` and `chi_exact.py` are part of the proofs; the others are tests.
 
 | Program | What it does | Run time |
 | --- | --- | --- |
@@ -49,6 +80,13 @@ Only `phi_exact.py` is part of the proof; the others are tests.
 | `check_section2.py` | identities and bounds of section 2 (major arcs) | 11 s |
 | `check_section3.py` | Lemma 3 and Proposition 3 (all other arcs) | 1 min |
 | `check_section4_5.py` | Lemma 4, Theorem 2 against the exact phi_n for all n <= 100000, and the threshold 2491 | 40 s |
+| `chi_exact.py` | exact chi_n for n <= 100000: zeros and signs; Watson's identity for chi, n <= 3000 | 10 s |
+| `chi_exact2.py` | the same by a second method (n <= 20000), compared with the first | 2 s |
+| `chi_lib.py` | functions used by the chi checks | - |
+| `check_chi_section1.py` | identities of section 1 of PROOF_CHI.md | 2 s |
+| `check_chi_section2.py` | identities and bounds of section 2 (major arcs) | 11 s |
+| `check_chi_section3.py` | the multiplier on Gamma_0(6) (exact Dedekind sums) and Lemma 3 | 35 s |
+| `check_chi_section4_5.py` | minor arcs, Theorem 2 against the exact chi_n for all n <= 100000, and the threshold 7091 | 35 s |
 
 ## Licence
 
