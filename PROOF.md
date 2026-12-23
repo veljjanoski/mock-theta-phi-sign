@@ -1,6 +1,6 @@
 # The signs of the coefficients of Ramanujan's third-order mock theta function phi(q)
 
-Daniel Veljjanoski. Version of 2026-12-22. Claude (Anthropic) was used as assistant.
+Daniel Veljjanoski. Version of 2026-12-23. Claude (Anthropic) was used as assistant.
 
 ## 0. Result
 
@@ -23,7 +23,11 @@ Then |phi_n - Main(n)| <= Err(n) for every n >= 1, and Err(n) < |Main(n)| for ev
 kappa_n equals sin(pi/8)/2, cos(pi/8)/2, -sin(pi/8)/2, -cos(pi/8)/2 for n = 0, 1, 2, 3 (mod 4). So Theorem 2
 gives the sign law for n >= 2491, and the finitely many n <= 2490 are checked by exact computation.
 
-The sign law was stated as a conjecture by M. Ghosh Dastidar [GD, section 8]. An exact formula of Rademacher
+**Prior work.** Theorem 1 is not new. The coefficient phi_n equals N(0,4,n) - N(2,4,n), where N(r,m,n) is the number
+of partitions of n with rank congruent to r modulo m, and Theorem 1 is Theorem 2 of Andrews and Lewis [AL], who
+prove it by an elementary argument. We learned of [AL] only after this text was written. The sign law was
+stated again as a conjecture by M. Ghosh Dastidar [GD, section 8]. What this text adds is a second, analytic
+proof, and Theorem 2 above. An exact formula of Rademacher
 type for phi_n is in Andersen and Anderson [AA, Theorem 1.1]; its series converges only conditionally, and we
 do not use it. Our proof is a direct circle-method argument with every constant explicit.
 
@@ -351,6 +355,8 @@ these constants allow.
 
 [AA] N. Andersen, G. Anderson, Transcendental formulas for the coefficients of Ramanujan's mock theta functions,
      arXiv:2509.02777.
+[AL] G. E. Andrews, R. Lewis, The ranks and cranks of partitions moduli 2, 3, and 4, J. Number Theory 85 (2000),
+     74-84.
 [DLMF] NIST Digital Library of Mathematical Functions, https://dlmf.nist.gov/, formulas 10.32.12 and 10.39.1.
 [GD] M. Ghosh Dastidar, Sign laws and mock theta functions, arXiv:2606.31606.
 [GM] F. Garvan, A. Mukhopadhyay, Transformation of third order mock theta functions and new q-series

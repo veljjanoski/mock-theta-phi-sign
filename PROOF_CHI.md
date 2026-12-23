@@ -1,6 +1,6 @@
 # The signs of the coefficients of Ramanujan's third-order mock theta function chi(q)
 
-Daniel Veljjanoski. Version of 2026-12-22. Claude (Anthropic) was used as assistant.
+Daniel Veljjanoski. Version of 2026-12-23. Claude (Anthropic) was used as assistant.
 
 This text continues [PROOF.md](PROOF.md), the proof of the sign law for phi(q), cited below as [PHI]. It uses
 the notation and several results of [PHI]; they are listed in section 1.1.
@@ -31,6 +31,12 @@ are checked by exact computation.
 
 The weak form of the sign law (chi_n >= 0, resp. chi_n <= 0) was stated as a conjecture by M. Ghosh Dastidar
 [GD, section 8].
+
+**Prior work.** With N(r,m,n) the number of partitions of n with rank congruent to r modulo m, chi(q) is Dyson's
+rank generating function at a primitive sixth root of unity, so chi_n = N(0,6,n) + N(1,6,n) - N(2,6,n) - N(3,6,n).
+The analogous sign laws for moduli 2, 3 and 4 are known: modulus 2 (the function f(q)) is [AL, (1.6)];
+modulus 4 (the function phi(q) of [PHI]) is [AL, Theorem 2]; modulus 3 (the sixth-order function gamma(q)) is
+[AL, Conjecture 1], proved by Bringmann [B]. We did not find the modulus 6 statement in the literature, but our search was not complete.
 
 **Idea.** Watson's identity writes 4 chi(q) as f(q) + 3 E3(q) with an eta quotient E3 of level 6. After
 Zwegers' completion of f, the sum h = f~ + 3 e3 transforms like a modular form of weight 1/2 on Gamma_0(6)
@@ -382,6 +388,9 @@ in a secondary source (the list of third-order relations in the Wikipedia articl
 
 ## References
 
+[AL] G. E. Andrews, R. Lewis, The ranks and cranks of partitions moduli 2, 3, and 4, J. Number Theory 85 (2000),
+     74-84.
+[B]  K. Bringmann, Asymptotics for rank partition functions, Trans. Amer. Math. Soc. 361 (2009), no. 7.
 [DLMF] NIST Digital Library of Mathematical Functions, https://dlmf.nist.gov/, formulas 27.14.11 and 27.14.14.
 [GD] M. Ghosh Dastidar, Sign laws and mock theta functions, arXiv:2606.31606.
 [PHI] PROOF.md in this repository: The signs of the coefficients of Ramanujan's third-order mock theta

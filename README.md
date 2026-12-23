@@ -12,8 +12,12 @@ Let phi_n be the coefficients (OEIS A053250) of
 **Theorem.** phi_n > 0 if n = 0 or 1 (mod 4), and phi_n < 0 if n = 2 or 3 (mod 4), for every n >= 0, with
 exactly four exceptions: phi_n = 0 for n = 2, 8, 10, 26.
 
-This was stated as a conjecture by M. Ghosh Dastidar (arXiv:2606.31606, section 8). The proof is in
-[PROOF.md](PROOF.md).
+**This theorem is not new.** It is Theorem 2 of G. E. Andrews and R. Lewis, The ranks and cranks of partitions
+moduli 2, 3, and 4, J. Number Theory 85 (2000), 74-84: phi_n = N(0,4,n) - N(2,4,n), where N(r,m,n) is the number
+of partitions of n with rank congruent to r modulo m, and they prove the sign law by an elementary argument.
+It was stated again as a conjecture by M. Ghosh Dastidar (arXiv:2606.31606, section 8). We learned of the
+Andrews-Lewis theorem only after writing our proof. [PROOF.md](PROOF.md) gives a second, analytic proof, and an
+asymptotic formula for phi_n with an explicit error bound.
 
 ### How the proof works
 
@@ -39,6 +43,10 @@ exactly 21 exceptions: chi_n = 0 for n = 3, 4, 5, 8, 9, 11, 16, 17, 18, 20, 21, 
 The weak form (chi_n >= 0, resp. <= 0) was stated as a conjecture in the same paper (arXiv:2606.31606,
 section 8). The proof is in [PROOF_CHI.md](PROOF_CHI.md).
 
+In terms of partition ranks, chi_n = N(0,6,n) + N(1,6,n) - N(2,6,n) - N(3,6,n). We did not find this sign law in
+the literature on rank differences, but our search was not complete; if you know a reference, please open an
+issue.
+
 ### How the proof works
 
 - Watson's identity: 4 chi(q) = f(q) + 3 (q^3;q^3)^4/((q^6;q^6)^2 (q;q)).
@@ -54,8 +62,10 @@ section 8). The proof is in [PROOF_CHI.md](PROOF_CHI.md).
 ## Status
 
 Neither proof has been refereed. Every formula in them was tested numerically, and each text was checked
-twice by an independent AI review. Three things a reader should know:
+twice by an independent AI review. Four things a reader should know:
 
+- The sign law for phi(q) is a theorem of Andrews and Lewis (2000); see above. For chi(q) we found no earlier
+  proof, but cannot exclude one.
 - Zwegers' theorem is cited from his 2001 paper but was read in the form quoted in full by Garvan and
   Mukhopadhyay (arXiv:2510.21157), who also give a second proof of it.
 - Two papers print the completion of omega(q) with one sign reversed. Appendix A of PROOF.md shows which
